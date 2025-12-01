@@ -51,34 +51,29 @@ export function QuizView({ onComplete }: QuizViewProps) {
   const isContinueDisabled = currentStep.type === 'checkbox' && (!formData[currentStep.id] || (formData[currentStep.id] as string[]).length === 0);
 
   const variants = {
-    enter: (direction: number) => ({
-      x: direction > 0 ? '100%' : '-100%',
+    enter: {
       opacity: 0,
-    }),
+    },
     center: {
-      x: 0,
       opacity: 1,
     },
-    exit: (direction: number) => ({
-      x: direction < 0 ? '100%' : '-100%',
+    exit: {
       opacity: 0,
-    }),
+    },
   };
 
   return (
     <div className="relative overflow-hidden">
       <Progress value={progress} className="absolute top-0 left-0 w-full h-2" />
-      <AnimatePresence initial={false} custom={direction}>
+      <AnimatePresence initial={false} mode="wait">
         <motion.div
           key={step}
-          custom={direction}
           variants={variants}
           initial="enter"
           animate="center"
           exit="exit"
           transition={{
-            x: { type: 'spring', stiffness: 300, damping: 30 },
-            opacity: { duration: 0.2 },
+            opacity: { duration: 0.3, ease: 'easeInOut' },
           }}
           className="w-full"
         >
