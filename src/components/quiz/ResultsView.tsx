@@ -181,10 +181,10 @@ const PerformanceChartStep = ({ onNext }: { onNext: () => void }) => {
                 <CardHeader>
                     <CardTitle>Espere um melhor bem-estar sexual</CardTitle>
                 </CardHeader>
-                <CardContent className="pr-0 md:pr-4">
+                <CardContent className="pr-2 md:pr-4">
                     <div className="w-full h-80">
                         <ResponsiveContainer width="100%" height="100%">
-                            <LineChart data={chartData} margin={{ top: 20, right: 20, left: 0, bottom: 20 }}>
+                            <LineChart data={chartData} margin={{ top: 20, right: 20, left: -10, bottom: 20 }}>
                                 <CartesianGrid strokeDasharray="3 3" vertical={false} />
                                 <XAxis dataKey="name" />
                                 <YAxis hide={true} domain={[0, 100]} />
@@ -298,7 +298,20 @@ const SuccessRateStep = ({ onNext }: { onNext: () => void }) => {
 const OfferStep = ({ formData, clientDate }: { formData: ResultsViewProps['formData'], clientDate: {currentMonth: string, nextMonth: string} | null }) => {
     const beforeImage = getImage('sad-man');
     const afterImage = getImage('happy-man');
-    const testimonialImages = [getImage('testimonial-1'), getImage('testimonial-2'), getImage('testimonial-3'), getImage('testimonial-4')].filter(Boolean) as any[];
+    const testimonials = [
+        { 
+            img: getImage('testimonial-2'),
+            text: '"Nunca pensei que fosse mental. Em duas semanas a diferença era gritante. Eu tava no controle de novo. Recomendo demais!"'
+        },
+        { 
+            img: getImage('testimonial-3'),
+            text: '"Eu já tava quase desistindo, achava que era a idade. Esse método salvou meu casamento, sem brincadeira."'
+        },
+        { 
+            img: getImage('testimonial-4'),
+            text: '"A melhor parte é que não preciso de remédio. É só ouvir o áudio e a mágica acontece. Minha confiança tá nas alturas."'
+        }
+    ].filter(t => t.img) as {img: NonNullable<ReturnType<typeof getImage>>, text: string}[];
 
     return (
         <div className="text-left space-y-12">
@@ -423,16 +436,21 @@ const OfferStep = ({ formData, clientDate }: { formData: ResultsViewProps['formD
                 <h3 className="text-xl font-bold text-center mb-4">ALGUMAS TRANSFORMAÇÕES COM O HIPNODURA+</h3>
                 <Carousel
                     opts={{ loop: true, align: "start" }}
-                    plugins={[Autoplay({ delay: 3000, stopOnInteraction: true })]}
+                    plugins={[Autoplay({ delay: 5000, stopOnInteraction: true })]}
                     className="w-full"
                 >
                     <CarouselContent className="-ml-4">
-                        {testimonialImages.map((img, index) => (
+                        {testimonials.map((testimonial, index) => (
                             <CarouselItem key={index} className="pl-4 md:basis-1/2 lg:basis-1/3">
                                 <div className="p-1">
                                     <Card>
-                                        <CardContent className="flex aspect-square items-center justify-center p-0">
-                                            <Image src={img.imageUrl} alt={img.description} width={400} height={400} className="rounded-lg object-contain" data-ai-hint={img.imageHint} />
+                                        <CardContent className="flex flex-col aspect-square p-4">
+                                            <div className="relative flex-grow w-full mb-4">
+                                                <Image src={testimonial.img.imageUrl} alt={testimonial.img.description} fill className="rounded-lg object-contain" data-ai-hint={testimonial.img.imageHint} />
+                                            </div>
+                                            <blockquote className="text-sm text-center italic text-muted-foreground">
+                                                {testimonial.text}
+                                            </blockquote>
                                         </CardContent>
                                     </Card>
                                 </div>
@@ -451,7 +469,7 @@ const OfferStep = ({ formData, clientDate }: { formData: ResultsViewProps['formD
                          {step: 1, text: "Encontre um lugar tranquilo onde você possa relaxar"},
                          {step: 2, text: "Acesse a gravação na nossa área de membros"},
                          {step: 3, text: "Ouça uma sessão de 20 minutos por dia"},
-                         {step:-4, text: "Comece a aproveitar os primeiros resultados em apenas uma semana"}
+                         {step: 4, text: "Comece a aproveitar os primeiros resultados em apenas uma semana"}
                      ].map((item, index) => (
                         <Card key={index}>
                             <CardHeader>
