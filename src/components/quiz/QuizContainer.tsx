@@ -1,10 +1,11 @@
 "use client";
 
 import { useState } from 'react';
-import type { PersonalizedPerformanceAssessmentOutput, PredictDurationIncreaseOutput } from '@/ai/flows/predict-duration-increase';
-import { QuizView } from './QuizView';
 import { LoadingView } from './LoadingView';
+import { QuizView } from './QuizView';
 import { ResultsView } from './ResultsView';
+import type { PersonalizedPerformanceAssessmentOutput } from '@/ai/flows/personalized-performance-assessment';
+import type { PredictDurationIncreaseOutput } from '@/ai/flows/predict-duration-increase';
 
 export type FormData = {
   [key: string]: string | string[];

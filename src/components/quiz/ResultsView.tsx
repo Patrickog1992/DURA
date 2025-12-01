@@ -167,10 +167,10 @@ const ApprovalStep = ({ analysis, onNext }: { analysis: ResultsViewProps['analys
 const PerformanceChartStep = ({ onNext }: { onNext: () => void }) => {
     const chartData = [
         { name: 'Início', 'Com HipnoDURA+': 10, 'Sem HipnoDURA+': 10 },
-        { name: '1 Semana', 'Com HipnoDURA+': 30, 'Sem HipnoDURA+': 11 },
-        { name: '2 Semanas', 'Com HipnoDURA+': 60, 'Sem HipnoDURA+': 12 },
-        { name: '3 Semanas', 'Com HipnoDURA+': 80, 'Sem HipnoDURA+': 12 },
-        { name: '1 Mês', 'Com HipnoDURA+': 95, 'Sem HipnoDURA+': 13 },
+        { name: '1 Semana', 'Com HipnoDURA+': 30, 'Sem o programa': 11 },
+        { name: '2 Semanas', 'Com HipnoDURA+': 60, 'Sem o programa': 12 },
+        { name: '3 Semanas', 'Com HipnoDURA+': 80, 'Sem o programa': 12 },
+        { name: '1 Mês', 'Com HipnoDURA+': 95, 'Sem o programa': 13 },
     ];
 
     return (
@@ -181,10 +181,10 @@ const PerformanceChartStep = ({ onNext }: { onNext: () => void }) => {
                 <CardHeader>
                     <CardTitle>Espere um melhor bem-estar sexual</CardTitle>
                 </CardHeader>
-                <CardContent className="pr-4 -ml-4">
+                <CardContent className="pr-4">
                     <div className="w-full h-80">
                         <ResponsiveContainer width="100%" height="100%">
-                            <LineChart data={chartData} margin={{ top: 20, right: 30, left: 0, bottom: 20 }}>
+                            <LineChart data={chartData} margin={{ top: 20, right: 20, left: -20, bottom: 20 }}>
                                 <CartesianGrid strokeDasharray="3 3" vertical={false} />
                                 <XAxis dataKey="name" />
                                 <YAxis hide={true} domain={[0, 100]} />
@@ -368,7 +368,7 @@ const OfferStep = ({ formData, clientDate }: { formData: ResultsViewProps['formD
                 </CardContent>
             </Card>
 
-            <Card className="border-2 border-green-500 shadow-lg">
+            <Card className="border-2 border-green-500 shadow-lg shadow-green-500/20">
                 <CardHeader><CardTitle className="text-center text-primary">O QUE VOCÊ VAI RECEBER</CardTitle></CardHeader>
                 <CardContent className="space-y-6">
                     <div>
@@ -390,16 +390,16 @@ const OfferStep = ({ formData, clientDate }: { formData: ResultsViewProps['formD
                             <li><span className="font-semibold text-foreground">Grupo VIP de Evolução Masculina – Acesso Vitalício</span> (VALOR: R$ 197,00)</li>
                         </ul>
                     </div>
-                    <div className="text-center bg-green-100 p-4 rounded-lg">
+                    <div className="text-center bg-green-100 dark:bg-green-900/30 p-4 rounded-lg">
                         <p className="font-bold">VALOR TOTAL DOS BÔNUS: <span className="line-through">R$ 435,00</span></p>
-                        <p className="text-lg font-extrabold text-green-700">HOJE: TOTALMENTE GRÁTIS JUNTO COM O MÉTODO HIPNODURA+!</p>
+                        <p className="text-lg font-extrabold text-green-700 dark:text-green-400">HOJE: TOTALMENTE GRÁTIS JUNTO COM O MÉTODO HIPNODURA+!</p>
                     </div>
                      <div className="text-center space-y-2">
                         <p className="text-lg">de <span className="line-through text-red-500">R$ 197,00</span> por apenas</p>
                         <p className="text-5xl font-extrabold text-green-600">R$ 47,00</p>
                         <p className="font-semibold">Pagamento Único</p>
                      </div>
-                     <Button size="lg" className="w-full font-bold text-lg h-14 bg-green-500 hover:bg-green-600 text-white animate-pulse">🔥 QUERO MEU PLANO AGORA</Button>
+                     <Button size="lg" className="w-full font-bold text-lg h-14 bg-green-500 hover:bg-green-600 text-white animate-pulse-strong">🔥 QUERO MEU PLANO AGORA</Button>
                 </CardContent>
             </Card>
 
@@ -462,7 +462,7 @@ const OfferStep = ({ formData, clientDate }: { formData: ResultsViewProps['formD
                      ))}
                  </div>
                  <div className="text-center mt-8">
-                    <Button size="lg" className="w-full max-w-md font-bold text-lg h-14 bg-green-500 hover:bg-green-600 text-white animate-pulse">QUERO O HIPNODURA+</Button>
+                    <Button size="lg" className="w-full max-w-md font-bold text-lg h-14 bg-green-500 hover:bg-green-600 text-white animate-pulse-strong">QUERO O HIPNODURA+</Button>
                  </div>
             </div>
 
