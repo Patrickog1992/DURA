@@ -6,7 +6,7 @@ export default function Home() {
     <main className="flex min-h-screen flex-col items-center justify-center p-4 md:p-8">
       <div className="w-full max-w-4xl flex flex-col items-center">
         <Image
-          src="https://i.imgur.com/v15Tj2N.png"
+          src="https://i.imgur.com/qCa9DCR.jpeg"
           alt="Logo"
           width={100}
           height={100}
