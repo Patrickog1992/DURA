@@ -1,1 +1,5 @@
-// Flows will be imported for their side effects in this file.
+import { config } from 'dotenv';
+config();
+
+import '@/ai/flows/predict-duration-increase.ts';
+import '@/ai/flows/personalized-performance-assessment.ts';

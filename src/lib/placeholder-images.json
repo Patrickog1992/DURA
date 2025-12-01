@@ -1,3 +1,70 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "man-meditating",
+      "description": "Man meditating peacefully",
+      "imageUrl": "https://i.imgur.com/ypZGaVZ.jpeg",
+      "imageHint": "man meditating"
+    },
+    {
+      "id": "happy-couple-bed",
+      "description": "Happy couple in bed",
+      "imageUrl": "https://i.imgur.com/7aCjwTs.jpeg",
+      "imageHint": "happy couple"
+    },
+    {
+      "id": "brain-illustration",
+      "description": "Illustration of a human brain",
+      "imageUrl": "https://i.imgur.com/z33P4uf.jpeg",
+      "imageHint": "brain illustration"
+    },
+    {
+      "id": "confident-man",
+      "description": "A confident man looking forward",
+      "imageUrl": "https://i.imgur.com/KXHJEaU.jpeg",
+      "imageHint": "confident man"
+    },
+    {
+      "id": "happy-couple-smiling",
+      "description": "A happy couple smiling at each other",
+      "imageUrl": "https://i.imgur.com/HiZ4txZ.jpeg",
+      "imageHint": "happy couple smiling"
+    },
+    {
+      "id": "sad-man",
+      "description": "A sad man representing struggles before the program",
+      "imageUrl": "https://i.imgur.com/3HfXbnB.jpeg",
+      "imageHint": "sad man"
+    },
+    {
+      "id": "happy-man",
+      "description": "A happy man representing success after the program",
+      "imageUrl": "https://i.imgur.com/aKhLzTh.jpeg",
+      "imageHint": "happy man"
+    },
+    {
+      "id": "testimonial-1",
+      "description": "User testimonial screenshot 1",
+      "imageUrl": "https://i.imgur.com/BJPY2Qu.jpeg",
+      "imageHint": "social media testimonial"
+    },
+    {
+      "id": "testimonial-2",
+      "description": "User testimonial screenshot 2",
+      "imageUrl": "https://i.imgur.com/tBgJKYL.jpeg",
+      "imageHint": "social media testimonial"
+    },
+    {
+      "id": "testimonial-3",
+      "description": "User testimonial screenshot 3",
+      "imageUrl": "https://i.imgur.com/fPRKetm.jpeg",
+      "imageHint": "social media testimonial"
+    },
+    {
+      id": "testimonial-4",
+      "description": "User testimonial screenshot 4",
+      "imageUrl": "https://i.imgur.com/go7d1Ms.jpeg",
+      "imageHint": "social media testimonial"
+    }
+  ]
 }
