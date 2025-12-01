@@ -49,9 +49,9 @@ export function QuizView({ onComplete }: QuizViewProps) {
   const isContinueDisabled = currentStep.type === 'checkbox' && (!formData[currentStep.id] || (formData[currentStep.id] as string[]).length === 0);
 
   const variants = {
-    enter: { opacity: 0 },
-    center: { opacity: 1 },
-    exit: { opacity: 0 },
+    enter: { opacity: 0, scale: 0.95 },
+    center: { opacity: 1, scale: 1 },
+    exit: { opacity: 0, scale: 0.95 },
   };
 
   return (
@@ -65,40 +65,49 @@ export function QuizView({ onComplete }: QuizViewProps) {
           animate="center"
           exit="exit"
           transition={{
-            opacity: { duration: 0.5, ease: 'easeInOut' },
+            opacity: { duration: 0.3, ease: 'easeInOut' },
+            scale: { duration: 0.3, ease: 'easeInOut' },
           }}
           className="w-full"
         >
           <div className="flex flex-col items-center text-center py-8 px-4 min-h-[400px]">
-            <h2 className="text-2xl md:text-3xl font-bold mb-4 font-headline">{currentStep.title}</h2>
             
-            {currentStep.id === 'intro' && currentStep.image && (
-              <div className="relative w-full h-48 mb-6 rounded-lg overflow-hidden">
-                <Image
-                  src={currentStep.image.imageUrl}
-                  alt={currentStep.image.description}
-                  layout="fill"
-                  objectFit="contain"
-                  data-ai-hint={currentStep.image.imageHint}
-                  className="transform hover:scale-105 transition-transform duration-300"
-                />
-              </div>
+            {currentStep.id === 'intro' ? (
+              <>
+                <h2 className="text-xl md:text-2xl font-bold mb-4 font-headline">{currentStep.title}</h2>
+                {currentStep.image && (
+                  <div className="relative w-full h-56 md:h-64 my-4 rounded-lg overflow-hidden">
+                    <Image
+                      src={currentStep.image.imageUrl}
+                      alt={currentStep.image.description}
+                      layout="fill"
+                      objectFit="contain"
+                      data-ai-hint={currentStep.image.imageHint}
+                      className="transform hover:scale-105 transition-transform duration-300"
+                    />
+                  </div>
+                )}
+                {currentStep.description && <p className="text-muted-foreground mb-6">{currentStep.description}</p>}
+              </>
+            ) : (
+              <>
+                <h2 className="text-xl md:text-2xl font-bold mb-4 font-headline">{currentStep.title}</h2>
+                {currentStep.description && <p className="text-muted-foreground mb-6">{currentStep.description}</p>}
+                {currentStep.image && (
+                  <div className="relative w-full h-56 md:h-64 my-4 rounded-lg overflow-hidden">
+                    <Image
+                      src={currentStep.image.imageUrl}
+                      alt={currentStep.image.description}
+                      layout="fill"
+                      objectFit="contain"
+                      data-ai-hint={currentStep.image.imageHint}
+                      className="transform hover:scale-105 transition-transform duration-300"
+                    />
+                  </div>
+                )}
+              </>
             )}
 
-            {currentStep.description && <p className="text-muted-foreground mb-6">{currentStep.description}</p>}
-
-            {currentStep.id !== 'intro' && currentStep.image && (
-              <div className="relative w-full h-48 mb-6 rounded-lg overflow-hidden">
-                <Image
-                  src={currentStep.image.imageUrl}
-                  alt={currentStep.image.description}
-                  layout="fill"
-                  objectFit="contain"
-                  data-ai-hint={currentStep.image.imageHint}
-                  className="transform hover:scale-105 transition-transform duration-300"
-                />
-              </div>
-            )}
 
             {currentStep.type === 'radio' && (
               <RadioGroup onValueChange={handleRadioChange} className="grid grid-cols-1 md:grid-cols-2 gap-4 w-full max-w-md">
