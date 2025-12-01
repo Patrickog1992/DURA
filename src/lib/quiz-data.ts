@@ -174,7 +174,7 @@ export const quizSteps: QuizStep[] = [
     title: 'Como você gostaria de mudar sua vida sexual?',
     description: 'Você pode selecionar a quantidade que quiser',
     options: [
-      'Dure mais tempo duringo o sexo',
+      'Dure mais tempo durante o sexo',
       'Tenha orgasmos mais intensos',
       'Tenha ereções mais rígidas',
       'Melhore o controle da sua ejaculação',

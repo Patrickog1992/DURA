@@ -126,11 +126,8 @@ const StatCard = ({ icon, title, value, barColor, barWidth }: { icon: React.Reac
 );
 
 const ApprovalStep = ({ analysis, onNext }: { analysis: ResultsViewProps['analysis'], onNext: () => void }) => {
-    const stressMap = { 'Low': 'BAIXO', 'Medium': 'MÉDIO', 'High': 'ALTO' };
-    const performanceMap = { 'Low': 'BAIXO', 'Medium': 'MÉDIO', 'High': 'ALTO' };
-    const confidenceMap = { 'Low': 'POUCA', 'Medium': 'MÉDIA', 'High': 'ALTA' };
     
-    const confidenceValue = Math.max(10, Math.min(90, analysis.confidenceLevel || 28));
+    const confidenceValue = 30;
 
     return (
         <div className="text-center">
@@ -150,9 +147,9 @@ const ApprovalStep = ({ analysis, onNext }: { analysis: ResultsViewProps['analys
             </Card>
 
             <div className="grid md:grid-cols-3 gap-6 mb-8 text-center">
-                <StatCard icon={<Clock className="w-8 h-8 text-primary"/>} title="Sua análise de desempenho" value={performanceMap[analysis.performanceLevel as keyof typeof performanceMap] || 'BAIXO'} barColor="bg-destructive" barWidth={analysis.performanceLevel === 'High' ? '90%' : analysis.performanceLevel === 'Medium' ? '50%' : '20%'} />
-                <StatCard icon={<Frown className="w-8 h-8 text-primary"/>} title="Níveis de estresse" value={stressMap[analysis.stressLevel as keyof typeof stressMap] || 'ALTO'} barColor="bg-destructive" barWidth={analysis.stressLevel === 'High' ? '90%' : analysis.stressLevel === 'Medium' ? '50%' : '20%'} />
-                <StatCard icon={<Smile className="w-8 h-8 text-primary"/>} title="Confiança" value={confidenceMap[analysis.performanceLevel as keyof typeof confidenceMap] || 'POUCA'} barColor="bg-destructive" barWidth={`${confidenceValue}%`} />
+                <StatCard icon={<Clock className="w-8 h-8 text-primary"/>} title="Sua análise de desempenho" value={'BAIXO'} barColor="bg-destructive" barWidth={'20%'} />
+                <StatCard icon={<Frown className="w-8 h-8 text-primary"/>} title="Níveis de estresse" value={'ALTO'} barColor="bg-destructive" barWidth={'90%'} />
+                <StatCard icon={<Smile className="w-8 h-8 text-primary"/>} title="Confiança" value={'BAIXA'} barColor="bg-destructive" barWidth={`${confidenceValue}%`} />
             </div>
 
             <p className="font-semibold mb-6">O programa HipnoDURA+ vai mudar positivamente todas essas áreas. Fazendo você virar um macho ALFA.</p>
@@ -181,10 +178,10 @@ const PerformanceChartStep = ({ onNext }: { onNext: () => void }) => {
                 <CardHeader>
                     <CardTitle>Espere um melhor bem-estar sexual</CardTitle>
                 </CardHeader>
-                <CardContent className="p-2 sm:p-4 md:p-6">
+                <CardContent>
                     <div className="w-full h-80">
                         <ResponsiveContainer width="100%" height="100%">
-                            <LineChart data={chartData} margin={{ top: 20, right: 20, left: -20, bottom: 20 }}>
+                            <LineChart data={chartData} margin={{ top: 20, right: 30, left: 0, bottom: 20 }}>
                                 <CartesianGrid strokeDasharray="3 3" vertical={false} />
                                 <XAxis dataKey="name" />
                                 <YAxis hide={true} domain={[0, 100]} />
@@ -232,13 +229,13 @@ const ForecastStep = ({ formData, prediction, clientDate, onNext }: { formData: 
                              <div className="w-24 h-24 md:w-32 md:h-32 rounded-full bg-primary/20 flex items-center justify-center my-2">
                                 <Smile className="w-12 h-12 md:w-16 md:h-16 text-primary" />
                             </div>
-                            <p className="text-sm font-bold text-primary">{prediction.predictedDuration}</p>
+                            <p className="text-sm font-bold text-primary">{formData.desiredDuration}</p>
                         </div>
                     </div>
                 </CardContent>
             </Card>
             
-            <p className="mt-8 font-semibold text-lg">Com base em suas respostas, prevemos que você aumentará seu tempo de duração para <span className="text-primary">{prediction.predictedDuration}</span> antes de {clientDate?.nextMonth || 'do próximo mês'}!</p>
+            <p className="mt-8 font-semibold text-lg">Com base em suas respostas, prevemos que você aumentará seu tempo de duração para <span className="text-primary">{formData.desiredDuration}</span> antes de {clientDate?.nextMonth || 'do próximo mês'}!</p>
 
             <Button onClick={onNext} size="lg" className="mt-8 font-bold">CONTINUAR</Button>
         </div>
@@ -425,7 +422,7 @@ const OfferStep = ({ formData, clientDate }: { formData: ResultsViewProps['formD
                     plugins={[Autoplay({ delay: 5000, stopOnInteraction: true })]}
                     className="w-full"
                 >
-                    <CarouselContent className="-ml-4">
+                    <CarouselContent>
                         <CarouselItem className="pl-4 md:basis-1/2 lg:basis-1/3">
                                 <div className="p-1">
                                     <Card>
