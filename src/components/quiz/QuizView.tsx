@@ -78,6 +78,9 @@ export function QuizView({ onComplete }: QuizViewProps) {
           className="w-full"
         >
           <div className="flex flex-col items-center text-center py-8 px-4 min-h-[400px]">
+            <h2 className="text-2xl md:text-3xl font-bold mb-4 font-headline">{currentStep.title}</h2>
+            {currentStep.description && <p className="text-muted-foreground mb-6">{currentStep.description}</p>}
+
             {currentStep.image && (
               <div className="relative w-full h-48 mb-6 rounded-lg overflow-hidden">
                 <Image
@@ -90,8 +93,6 @@ export function QuizView({ onComplete }: QuizViewProps) {
                 />
               </div>
             )}
-            <h2 className="text-2xl md:text-3xl font-bold mb-4 font-headline">{currentStep.title}</h2>
-            {currentStep.description && <p className="text-muted-foreground mb-6">{currentStep.description}</p>}
 
             {currentStep.type === 'radio' && (
               <RadioGroup onValueChange={handleRadioChange} className="grid grid-cols-1 md:grid-cols-2 gap-4 w-full max-w-md">
