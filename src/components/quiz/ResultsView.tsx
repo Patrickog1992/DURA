@@ -181,7 +181,7 @@ const PerformanceChartStep = ({ onNext }: { onNext: () => void }) => {
                 <CardHeader>
                     <CardTitle>Espere um melhor bem-estar sexual</CardTitle>
                 </CardHeader>
-                <CardContent>
+                <CardContent className="pr-4 -ml-4">
                     <div className="w-full h-80">
                         <ResponsiveContainer width="100%" height="100%">
                             <LineChart data={chartData} margin={{ top: 20, right: 30, left: 0, bottom: 20 }}>
@@ -368,7 +368,7 @@ const OfferStep = ({ formData, clientDate }: { formData: ResultsViewProps['formD
                 </CardContent>
             </Card>
 
-            <Card>
+            <Card className="border-2 border-green-500 shadow-lg">
                 <CardHeader><CardTitle className="text-center text-primary">O QUE VOCÊ VAI RECEBER</CardTitle></CardHeader>
                 <CardContent className="space-y-6">
                     <div>
@@ -395,11 +395,11 @@ const OfferStep = ({ formData, clientDate }: { formData: ResultsViewProps['formD
                         <p className="text-lg font-extrabold text-green-700">HOJE: TOTALMENTE GRÁTIS JUNTO COM O MÉTODO HIPNODURA+!</p>
                     </div>
                      <div className="text-center space-y-2">
-                        <p className="text-lg">de <span className="line-through">R$ 197,00</span> por apenas</p>
-                        <p className="text-5xl font-extrabold text-primary">R$ 47,00</p>
+                        <p className="text-lg">de <span className="line-through text-red-500">R$ 197,00</span> por apenas</p>
+                        <p className="text-5xl font-extrabold text-green-600">R$ 47,00</p>
                         <p className="font-semibold">Pagamento Único</p>
                      </div>
-                     <Button size="lg" className="w-full font-bold text-lg h-14 bg-accent hover:bg-accent/90 text-accent-foreground">🔥 QUERO MEU PLANO AGORA</Button>
+                     <Button size="lg" className="w-full font-bold text-lg h-14 bg-green-500 hover:bg-green-600 text-white animate-pulse">🔥 QUERO MEU PLANO AGORA</Button>
                 </CardContent>
             </Card>
 
@@ -462,7 +462,7 @@ const OfferStep = ({ formData, clientDate }: { formData: ResultsViewProps['formD
                      ))}
                  </div>
                  <div className="text-center mt-8">
-                    <Button size="lg" className="w-full max-w-md font-bold text-lg h-14 bg-accent hover:bg-accent/90 text-accent-foreground">QUERO O HIPNODURA+</Button>
+                    <Button size="lg" className="w-full max-w-md font-bold text-lg h-14 bg-green-500 hover:bg-green-600 text-white animate-pulse">QUERO O HIPNODURA+</Button>
                  </div>
             </div>
 
