@@ -181,10 +181,10 @@ const PerformanceChartStep = ({ onNext }: { onNext: () => void }) => {
                 <CardHeader>
                     <CardTitle>Espere um melhor bem-estar sexual</CardTitle>
                 </CardHeader>
-                <CardContent className="p-0 sm:p-2 md:p-4">
+                <CardContent className="p-2 sm:p-4 md:p-6">
                     <div className="w-full h-80">
                         <ResponsiveContainer width="100%" height="100%">
-                            <LineChart data={chartData} margin={{ top: 20, right: 30, left: 0, bottom: 20 }}>
+                            <LineChart data={chartData} margin={{ top: 20, right: 20, left: -20, bottom: 20 }}>
                                 <CartesianGrid strokeDasharray="3 3" vertical={false} />
                                 <XAxis dataKey="name" />
                                 <YAxis hide={true} domain={[0, 100]} />
@@ -298,21 +298,7 @@ const SuccessRateStep = ({ onNext }: { onNext: () => void }) => {
 const OfferStep = ({ formData, clientDate }: { formData: ResultsViewProps['formData'], clientDate: {currentMonth: string, nextMonth: string} | null }) => {
     const beforeImage = getImage('sad-man');
     const afterImage = getImage('happy-man');
-    const testimonials = [
-        { 
-            img: getImage('testimonial-2'),
-            text: '"Nunca pensei que fosse mental. Em duas semanas a diferença era gritante. Eu tava no controle de novo. Recomendo demais!"'
-        },
-        { 
-            img: getImage('testimonial-3'),
-            text: '"Eu já tava quase desistindo, achava que era a idade. Esse método salvou meu casamento, sem brincadeira."'
-        },
-        { 
-            img: getImage('testimonial-4'),
-            text: '"A melhor parte é que não preciso de remédio. É só ouvir o áudio e a mágica acontece. Minha confiança tá nas alturas."'
-        }
-    ].filter(t => t.img) as {img: NonNullable<ReturnType<typeof getImage>>, text: string}[];
-
+    
     return (
         <div className="text-left space-y-12">
             <div className="bg-destructive text-destructive-foreground text-center p-4 rounded-lg">
