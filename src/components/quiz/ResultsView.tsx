@@ -5,7 +5,7 @@ import Image from 'next/image';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { AnimatePresence, motion } from 'framer-motion';
-import { AlertCircle, Clock, Smile, Frown, Users, TrendingUp, SmilePlus, Heart, CheckCircle, Gift } from 'lucide-react';
+import { AlertCircle, Clock, Smile, Frown, Users, TrendingUp, SmilePlus, Heart, CheckCircle, Gift, ArrowRight } from 'lucide-react';
 import { addMonths } from 'date-fns';
 
 import type { FormData } from './QuizContainer';
@@ -70,11 +70,6 @@ export function ResultsView({ formData, analysis, prediction }: ResultsViewProps
     setStep((s) => s + 1);
   };
   
-  const handleBack = () => {
-    setDirection(-1);
-    setStep((s) => s - 1);
-  };
-
   const variants = {
     enter: (direction: number) => ({ opacity: 0 }),
     center: { opacity: 1 },
@@ -195,11 +190,11 @@ const PerformanceChartStep = ({ onNext }: { onNext: () => void }) => {
                                 <YAxis hide={true} domain={[0, 100]} />
                                 <ChartTooltip contentStyle={{backgroundColor: 'hsl(var(--card))'}} />
                                 <ReferenceLine x="Início" stroke="hsl(var(--border))" label={{ value: "Começo do programa", position: "insideBottom" }} />
-                                <ReferenceLine x="1 Mês" stroke="hsl(var(--border))">
-                                  <YAxis label={{ value: "POTÊNCIA E DURAÇÃO NO MÁXIMO", fill: "hsl(var(--primary))", position: "top", fontWeight: "bold" }} />
+                                <ReferenceLine y={95} stroke="hsl(var(--primary))" strokeDasharray="3 3">
+                                  <YAxis label={{ value: "POTÊNCIA E DURAÇÃO NO MÁXIMO", fill: "hsl(var(--primary))", position: "top", fontWeight: "bold", dy: -10 }} />
                                 </ReferenceLine>
                                 <Line type="monotone" dataKey="Com HipnoDURA+" stroke="hsl(var(--chart-1))" strokeWidth={3} dot={false} name="Com HipnoDURA+" />
-                                <Line type="monotone" dataKey="Sem HipnoDURA+" stroke="hsl(var(--chart-2))" strokeWidth={3} dot={false} name="Sem o programa" />
+                                <Line type="monotone" dataKey="Sem o programa" stroke="hsl(var(--chart-2))" strokeWidth={3} dot={false} name="Sem o programa" />
                             </LineChart>
                         </ResponsiveContainer>
                     </div>
@@ -216,11 +211,6 @@ const PerformanceChartStep = ({ onNext }: { onNext: () => void }) => {
 };
 
 const ForecastStep = ({ prediction, clientDate, onNext }: { prediction: ResultsViewProps['prediction'], clientDate: {currentMonth: string, nextMonth: string} | null, onNext: () => void }) => {
-    const chartData = [
-        { name: clientDate?.currentMonth || 'Agora', 'Desempenho': 20 },
-        { name: `Com HipnoDURA+ (${clientDate?.nextMonth || 'Próximo Mês'})`, 'Desempenho': 95 },
-    ];
-
     return (
         <div className="text-center">
             <h2 className="text-2xl md:text-3xl font-extrabold text-primary mb-2 uppercase">DURAR MAIS ATÉ {clientDate?.nextMonth || 'o próximo mês'}</h2>
@@ -228,14 +218,24 @@ const ForecastStep = ({ prediction, clientDate, onNext }: { prediction: ResultsV
 
             <Card>
                 <CardContent className="pt-6">
-                    <div className="w-full h-60">
-                        <ResponsiveContainer width="100%" height="100%">
-                            <BarChart data={chartData} layout="vertical" margin={{ top: 5, right: 5, left: 5, bottom: 5 }}>
-                                <XAxis type="number" hide />
-                                <YAxis type="category" dataKey="name" width={150} tickLine={false} axisLine={false} tick={{fontSize: 12, fontWeight: 'bold'}} />
-                                <Bar dataKey="Desempenho" fill="hsl(var(--primary))" radius={[0, 8, 8, 0]} barSize={30} />
-                            </BarChart>
-                        </ResponsiveContainer>
+                    <div className="flex flex-col md:flex-row items-center justify-center gap-4 md:gap-8">
+                        <div className="text-center">
+                            <p className="font-bold text-lg">AGORA</p>
+                            <div className="w-24 h-24 md:w-32 md:h-32 rounded-full bg-destructive/20 flex items-center justify-center my-2">
+                                <Frown className="w-12 h-12 md:w-16 md:h-16 text-destructive" />
+                            </div>
+                            <p className="text-sm text-muted-foreground">{formData.sexDuration}</p>
+                        </div>
+                        
+                        <ArrowRight className="w-8 h-8 text-muted-foreground my-4 md:my-0" />
+
+                        <div className="text-center">
+                            <p className="font-bold text-lg text-primary">COM HIPNODURA+</p>
+                             <div className="w-24 h-24 md:w-32 md:h-32 rounded-full bg-primary/20 flex items-center justify-center my-2">
+                                <Smile className="w-12 h-12 md:w-16 md:h-16 text-primary" />
+                            </div>
+                            <p className="text-sm font-bold text-primary">{prediction.predictedDuration}</p>
+                        </div>
                     </div>
                 </CardContent>
             </Card>
@@ -246,6 +246,7 @@ const ForecastStep = ({ prediction, clientDate, onNext }: { prediction: ResultsV
         </div>
     );
 };
+
 
 const IntimacyStep = ({ onNext }: { onNext: () => void }) => (
     <div className="text-center">
@@ -287,7 +288,7 @@ const SuccessRateStep = ({ onNext }: { onNext: () => void }) => {
             <p className="text-muted-foreground mb-6">O Hypnozio foi desenvolvido com a ajuda dos melhores especialistas em hipnoterapia, cada um trazendo sua experiência única para garantir a eficácia de cada sessão. Pesquisas indicam que a hipnose demonstra uma incrível taxa de sucesso de 93%, superando tratamentos comportamentais e psicoterapêuticos. Descubra o poder transformador da hipnoterapia sem restrições ou riscos. Inúmeras pessoas aumentaram sua confiança no quarto com a hipnoterapia - nós o convidamos a experimentar o mesmo!</p>
             {image && (
                 <div className="relative w-full h-64 rounded-lg overflow-hidden my-6">
-                    <Image src={image.imageUrl} alt={image.description} layout="fill" objectFit="contain" data-ai-hint={image.imageHint} />
+                    <Image src={image.imageUrl} alt={image.description} fill objectFit="contain" data-ai-hint={image.imageHint} />
                 </div>
             )}
             <p className="font-semibold">Desenvolvido com a ajuda dos melhores especialistas em hipnoterapia</p>
@@ -314,7 +315,7 @@ const OfferStep = ({ formData, clientDate }: { formData: ResultsViewProps['formD
                         <CardTitle className="text-center">Antes do HipnoDURA+</CardTitle>
                     </CardHeader>
                     <CardContent className="text-center">
-                        {beforeImage && <div className="relative w-full h-48 mb-4"><Image src={beforeImage.imageUrl} alt={beforeImage.description} layout="fill" objectFit="contain" className="rounded-md" data-ai-hint={beforeImage.imageHint} /></div>}
+                        {beforeImage && <div className="relative w-full h-48 mb-4"><Image src={beforeImage.imageUrl} alt={beforeImage.description} fill objectFit="contain" className="rounded-md" data-ai-hint={beforeImage.imageHint} /></div>}
                         <ul className="space-y-2 text-left list-disc list-inside text-muted-foreground">
                             <li>Ansiedade e pressão na hora H</li>
                             <li>Baixo controle do tempo</li>
@@ -328,7 +329,7 @@ const OfferStep = ({ formData, clientDate }: { formData: ResultsViewProps['formD
                         <CardTitle className="text-center text-primary">Depois do HipnoDURA+</CardTitle>
                     </CardHeader>
                     <CardContent className="text-center">
-                        {afterImage && <div className="relative w-full h-48 mb-4"><Image src={afterImage.imageUrl} alt={afterImage.description} layout="fill" objectFit="contain" className="rounded-md" data-ai-hint={afterImage.imageHint} /></div>}
+                        {afterImage && <div className="relative w-full h-48 mb-4"><Image src={afterImage.imageUrl} alt={afterImage.description} fill objectFit="contain" className="rounded-md" data-ai-hint={afterImage.imageHint} /></div>}
                         <ul className="space-y-2 text-left list-disc list-inside">
                             <li>Controle total do ritmo</li>
                             <li>Maior resistência e duração</li>
@@ -500,5 +501,4 @@ const OfferStep = ({ formData, clientDate }: { formData: ResultsViewProps['formD
         </div>
     );
 };
-
     
