@@ -181,10 +181,10 @@ const PerformanceChartStep = ({ onNext }: { onNext: () => void }) => {
                 <CardHeader>
                     <CardTitle>Espere um melhor bem-estar sexual</CardTitle>
                 </CardHeader>
-                <CardContent className="pr-2 md:pr-4">
+                <CardContent className="p-0 sm:p-2 md:p-4">
                     <div className="w-full h-80">
                         <ResponsiveContainer width="100%" height="100%">
-                            <LineChart data={chartData} margin={{ top: 20, right: 20, left: -10, bottom: 20 }}>
+                            <LineChart data={chartData} margin={{ top: 20, right: 30, left: 0, bottom: 20 }}>
                                 <CartesianGrid strokeDasharray="3 3" vertical={false} />
                                 <XAxis dataKey="name" />
                                 <YAxis hide={true} domain={[0, 100]} />
@@ -385,22 +385,22 @@ const OfferStep = ({ formData, clientDate }: { formData: ResultsViewProps['formD
                 <CardHeader><CardTitle className="text-center text-primary">O QUE VOCÊ VAI RECEBER</CardTitle></CardHeader>
                 <CardContent className="space-y-6">
                     <div>
-                        <h4 className="font-bold text-lg">Oferta Especial Personalizada – HipnoDURA+</h4>
+                        <h4 className="font-bold text-lg text-green-600">Oferta Especial Personalizada</h4>
                         <p><strong>Método HipnoDURA+ – Acesso Vitalício:</strong> Sessões de auto-hipnose guiada desenvolvidas para reprogramar sua mente e recuperar seu controle, potência e resistência sexual.</p>
                         <ul className="list-disc list-inside mt-2 pl-4 space-y-1">
-                            <li>Reprogramação dos Gatilhos Mentais de Falha</li>
-                            <li>Controle de Estimulação e Ritmo</li>
-                            <li>Resultados Reais e Evolutivos</li>
+                            <li className="flex items-center gap-2"><CheckCircle className="w-5 h-5 text-green-500 shrink-0" /><span>Reprogramação dos Gatilhos Mentais de Falha</span></li>
+                            <li className="flex items-center gap-2"><CheckCircle className="w-5 h-5 text-green-500 shrink-0" /><span>Controle de Estimulação e Ritmo</span></li>
+                            <li className="flex items-center gap-2"><CheckCircle className="w-5 h-5 text-green-500 shrink-0" /><span>Resultados Reais e Evolutivos</span></li>
                         </ul>
                     </div>
                      <div>
-                        <h4 className="font-bold text-lg flex items-center gap-2"><Gift className="w-5 h-5 text-accent" /> BÔNUS EXCLUSIVOS (por tempo limitado):</h4>
+                        <h4 className="font-bold text-lg">BÔNUS EXCLUSIVOS (por tempo limitado):</h4>
                         <ul className="mt-2 space-y-1 text-sm text-muted-foreground">
-                            <li><span className="font-semibold text-foreground">Áudio “Controle Total no Momento H”</span> (VALOR: R$ 67,00)</li>
-                            <li><span className="font-semibold text-foreground">E-book “Desbloqueio da Potência Masculina”</span> (VALOR: R$ 47,00)</li>
-                            <li><span className="font-semibold text-foreground">Sessão Extra “Ansiedade Zero”</span> (VALOR: R$ 57,00)</li>
-                            <li><span className="font-semibold text-foreground">Guia “Domínio do Ritmo e Resistência”</span> (VALOR: R$ 67,00)</li>
-                            <li><span className="font-semibold text-foreground">Grupo VIP de Evolução Masculina – Acesso Vitalício</span> (VALOR: R$ 197,00)</li>
+                            <li className="flex items-center gap-2"><Gift className="w-4 h-4 text-accent shrink-0" /><span className="font-semibold text-foreground">Áudio “Controle Total no Momento H”</span> (VALOR: R$ 67,00)</li>
+                            <li className="flex items-center gap-2"><Gift className="w-4 h-4 text-accent shrink-0" /><span className="font-semibold text-foreground">E-book “Desbloqueio da Potência Masculina”</span> (VALOR: R$ 47,00)</li>
+                            <li className="flex items-center gap-2"><Gift className="w-4 h-4 text-accent shrink-0" /><span className="font-semibold text-foreground">Sessão Extra “Ansiedade Zero”</span> (VALOR: R$ 57,00)</li>
+                            <li className="flex items-center gap-2"><Gift className="w-4 h-4 text-accent shrink-0" /><span className="font-semibold text-foreground">Guia “Domínio do Ritmo e Resistência”</span> (VALOR: R$ 67,00)</li>
+                            <li className="flex items-center gap-2"><Gift className="w-4 h-4 text-accent shrink-0" /><span className="font-semibold text-foreground">Grupo VIP de Evolução Masculina – Acesso Vitalício</span> (VALOR: R$ 197,00)</li>
                         </ul>
                     </div>
                     <div className="text-center bg-green-100 dark:bg-green-900/30 p-4 rounded-lg">
@@ -412,7 +412,7 @@ const OfferStep = ({ formData, clientDate }: { formData: ResultsViewProps['formD
                         <p className="text-5xl font-extrabold text-green-600">R$ 47,00</p>
                         <p className="font-semibold">Pagamento Único</p>
                      </div>
-                     <Button size="lg" className="w-full font-bold text-lg h-14 bg-green-500 hover:bg-green-600 text-white animate-pulse-strong">🔥 QUERO MEU PLANO AGORA</Button>
+                     <Button size="lg" className="w-full font-bold text-lg h-14 bg-green-500 hover:bg-green-600 text-white animate-pulse-strong">QUERO MEU PLANO AGORA</Button>
                 </CardContent>
             </Card>
 
@@ -440,22 +440,46 @@ const OfferStep = ({ formData, clientDate }: { formData: ResultsViewProps['formD
                     className="w-full"
                 >
                     <CarouselContent className="-ml-4">
-                        {testimonials.map((testimonial, index) => (
-                            <CarouselItem key={index} className="pl-4 md:basis-1/2 lg:basis-1/3">
+                        <CarouselItem className="pl-4 md:basis-1/2 lg:basis-1/3">
                                 <div className="p-1">
                                     <Card>
                                         <CardContent className="flex flex-col aspect-square p-4">
                                             <div className="relative flex-grow w-full mb-4">
-                                                <Image src={testimonial.img.imageUrl} alt={testimonial.img.description} fill className="rounded-lg object-contain" data-ai-hint={testimonial.img.imageHint} />
+                                                <Image src="https://i.imgur.com/tBgJKYL.jpeg" alt="User testimonial screenshot 2" fill className="rounded-lg object-contain" data-ai-hint="social media testimonial" />
                                             </div>
                                             <blockquote className="text-sm text-center italic text-muted-foreground">
-                                                {testimonial.text}
+                                                "Nunca pensei que fosse mental. Em duas semanas a diferença era gritante. Eu tava no controle de novo. Recomendo demais!"
+                                            </blockquote>
+                                        </CardContent>
+                                    </Card>
+                                </div>
+                            </CarouselItem><CarouselItem className="pl-4 md:basis-1/2 lg:basis-1/3">
+                                <div className="p-1">
+                                    <Card>
+                                        <CardContent className="flex flex-col aspect-square p-4">
+                                            <div className="relative flex-grow w-full mb-4">
+                                                <Image src="https://i.imgur.com/fPRKetm.jpeg" alt="User testimonial screenshot 3" fill className="rounded-lg object-contain" data-ai-hint="social media testimonial" />
+                                            </div>
+                                            <blockquote className="text-sm text-center italic text-muted-foreground">
+                                                "Eu já tava quase desistindo, achava que era a idade. Esse método salvou meu casamento, sem brincadeira."
+                                            </blockquote>
+                                        </CardContent>
+                                    </Card>
+                                </div>
+                            </CarouselItem><CarouselItem className="pl-4 md:basis-1/2 lg:basis-1/3">
+                                <div className="p-1">
+                                    <Card>
+                                        <CardContent className="flex flex-col aspect-square p-4">
+                                            <div className="relative flex-grow w-full mb-4">
+                                                <Image src="https://i.imgur.com/go7d1Ms.jpeg" alt="User testimonial screenshot 4" fill className="rounded-lg object-contain" data-ai-hint="social media testimonial" />
+                                            </div>
+                                            <blockquote className="text-sm text-center italic text-muted-foreground">
+                                                "A melhor parte é que não preciso de remédio. É só ouvir o áudio e a mágica acontece. Minha confiança tá nas alturas."
                                             </blockquote>
                                         </CardContent>
                                     </Card>
                                 </div>
                             </CarouselItem>
-                        ))}
                     </CarouselContent>
                     <CarouselPrevious className="hidden sm:flex" />
                     <CarouselNext className="hidden sm:flex" />
