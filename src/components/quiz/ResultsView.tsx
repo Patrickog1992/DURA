@@ -16,7 +16,7 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
-import { BarChart, Bar, XAxis, YAxis, ResponsiveContainer, LineChart, Line, Tooltip as ChartTooltip, CartesianGrid, ReferenceLine } from 'recharts';
+import { LineChart, Line, ResponsiveContainer, CartesianGrid, XAxis, YAxis, Tooltip as ChartTooltip, ReferenceLine } from 'recharts';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
 import Autoplay from "embla-carousel-autoplay";
 
@@ -80,7 +80,7 @@ export function ResultsView({ formData, analysis, prediction }: ResultsViewProps
     switch (step) {
       case 0: return <ApprovalStep analysis={analysis} onNext={handleNext} />;
       case 1: return <PerformanceChartStep onNext={handleNext} />;
-      case 2: return <ForecastStep prediction={prediction} clientDate={clientDate} onNext={handleNext} />;
+      case 2: return <ForecastStep formData={formData} prediction={prediction} clientDate={clientDate} onNext={handleNext} />;
       case 3: return <IntimacyStep onNext={handleNext} />;
       case 4: return <SuccessRateStep onNext={handleNext} />;
       case 5: return <OfferStep formData={formData} clientDate={clientDate} />;
@@ -190,9 +190,7 @@ const PerformanceChartStep = ({ onNext }: { onNext: () => void }) => {
                                 <YAxis hide={true} domain={[0, 100]} />
                                 <ChartTooltip contentStyle={{backgroundColor: 'hsl(var(--card))'}} />
                                 <ReferenceLine x="Início" stroke="hsl(var(--border))" label={{ value: "Começo do programa", position: "insideBottom" }} />
-                                <ReferenceLine y={95} stroke="hsl(var(--primary))" strokeDasharray="3 3">
-                                  <YAxis label={{ value: "POTÊNCIA E DURAÇÃO NO MÁXIMO", fill: "hsl(var(--primary))", position: "top", fontWeight: "bold", dy: -10 }} />
-                                </ReferenceLine>
+                                <ReferenceLine y={95} label={{ value: "POTÊNCIA E DURAÇÃO NO MÁXIMO", fill: "hsl(var(--primary))", position: "top", fontWeight: "bold", dy: -10 }} stroke="hsl(var(--primary))" strokeDasharray="3 3" />
                                 <Line type="monotone" dataKey="Com HipnoDURA+" stroke="hsl(var(--chart-1))" strokeWidth={3} dot={false} name="Com HipnoDURA+" />
                                 <Line type="monotone" dataKey="Sem o programa" stroke="hsl(var(--chart-2))" strokeWidth={3} dot={false} name="Sem o programa" />
                             </LineChart>
@@ -210,7 +208,7 @@ const PerformanceChartStep = ({ onNext }: { onNext: () => void }) => {
     );
 };
 
-const ForecastStep = ({ prediction, clientDate, onNext }: { prediction: ResultsViewProps['prediction'], clientDate: {currentMonth: string, nextMonth: string} | null, onNext: () => void }) => {
+const ForecastStep = ({ formData, prediction, clientDate, onNext }: { formData: FormData, prediction: ResultsViewProps['prediction'], clientDate: {currentMonth: string, nextMonth: string} | null, onNext: () => void }) => {
     return (
         <div className="text-center">
             <h2 className="text-2xl md:text-3xl font-extrabold text-primary mb-2 uppercase">DURAR MAIS ATÉ {clientDate?.nextMonth || 'o próximo mês'}</h2>
