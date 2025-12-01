@@ -71,7 +71,7 @@ export function LoadingView({ formData, onComplete }: LoadingViewProps) {
         ]);
 
         if (analysisResult && predictionResult) {
-            setTimeout(() => onComplete(analysisResult, predictionResult), 1000);
+            onComplete(analysisResult, predictionResult);
         } else {
             console.error("AI analysis failed");
         }

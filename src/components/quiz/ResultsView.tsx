@@ -231,7 +231,7 @@ const ForecastStep = ({ prediction, clientDate, onNext }: { prediction: ResultsV
                         <ResponsiveContainer width="100%" height="100%">
                             <BarChart data={chartData} layout="vertical" margin={{ top: 5, right: 5, left: 5, bottom: 5 }}>
                                 <XAxis type="number" hide />
-                                <YAxis type="category" dataKey="name" width={150} tickLine={false} axisLine={false} tick={{fontSize: 14, fontWeight: 'bold'}} />
+                                <YAxis type="category" dataKey="name" width={150} tickLine={false} axisLine={false} tick={{fontSize: 12, fontWeight: 'bold'}} />
                                 <Bar dataKey="Desempenho" fill="hsl(var(--primary))" radius={[0, 8, 8, 0]} barSize={30} />
                             </BarChart>
                         </ResponsiveContainer>
@@ -499,5 +499,3 @@ const OfferStep = ({ formData, clientDate }: { formData: ResultsViewProps['formD
         </div>
     );
 };
-
-    
