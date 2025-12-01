@@ -20,14 +20,12 @@ interface QuizViewProps {
 export function QuizView({ onComplete }: QuizViewProps) {
   const [step, setStep] = useState(0);
   const [formData, setFormData] = useState<FormData>({});
-  const [direction, setDirection] = useState(1);
 
   const currentStep = quizSteps[step];
   const progress = ((step + 1) / quizSteps.length) * 100;
 
   const handleNext = () => {
     if (step < quizSteps.length - 1) {
-      setDirection(1);
       setStep(step + 1);
     } else {
       onComplete(formData);
@@ -51,15 +49,9 @@ export function QuizView({ onComplete }: QuizViewProps) {
   const isContinueDisabled = currentStep.type === 'checkbox' && (!formData[currentStep.id] || (formData[currentStep.id] as string[]).length === 0);
 
   const variants = {
-    enter: {
-      opacity: 0,
-    },
-    center: {
-      opacity: 1,
-    },
-    exit: {
-      opacity: 0,
-    },
+    enter: { opacity: 0 },
+    center: { opacity: 1 },
+    exit: { opacity: 0 },
   };
 
   return (
@@ -73,15 +65,29 @@ export function QuizView({ onComplete }: QuizViewProps) {
           animate="center"
           exit="exit"
           transition={{
-            opacity: { duration: 0.3, ease: 'easeInOut' },
+            opacity: { duration: 0.5, ease: 'easeInOut' },
           }}
           className="w-full"
         >
           <div className="flex flex-col items-center text-center py-8 px-4 min-h-[400px]">
             <h2 className="text-2xl md:text-3xl font-bold mb-4 font-headline">{currentStep.title}</h2>
+            
+            {currentStep.id === 'intro' && currentStep.image && (
+              <div className="relative w-full h-48 mb-6 rounded-lg overflow-hidden">
+                <Image
+                  src={currentStep.image.imageUrl}
+                  alt={currentStep.image.description}
+                  layout="fill"
+                  objectFit="contain"
+                  data-ai-hint={currentStep.image.imageHint}
+                  className="transform hover:scale-105 transition-transform duration-300"
+                />
+              </div>
+            )}
+
             {currentStep.description && <p className="text-muted-foreground mb-6">{currentStep.description}</p>}
 
-            {currentStep.image && (
+            {currentStep.id !== 'intro' && currentStep.image && (
               <div className="relative w-full h-48 mb-6 rounded-lg overflow-hidden">
                 <Image
                   src={currentStep.image.imageUrl}
