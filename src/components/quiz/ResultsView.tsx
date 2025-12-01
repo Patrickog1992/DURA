@@ -16,7 +16,7 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
-import { BarChart, Bar, XAxis, YAxis, ResponsiveContainer, LineChart, Line, Tooltip as ChartTooltip, CartesianGrid, ReferenceLine, ReferenceLabel } from 'recharts';
+import { BarChart, Bar, XAxis, YAxis, ResponsiveContainer, LineChart, Line, Tooltip as ChartTooltip, CartesianGrid, ReferenceLine } from 'recharts';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
 import Autoplay from "embla-carousel-autoplay";
 
@@ -195,8 +195,8 @@ const PerformanceChartStep = ({ onNext }: { onNext: () => void }) => {
                                 <XAxis dataKey="name" />
                                 <YAxis hide={true} domain={[0, 100]} />
                                 <ChartTooltip contentStyle={{backgroundColor: 'hsl(var(--card))'}} />
-                                <ReferenceLine x="Início" stroke="hsl(var(--border))" label={<ReferenceLabel value="Começo do programa" position="insideBottom" />} />
-                                <ReferenceLine x="1 Mês" stroke="hsl(var(--border))" label={<ReferenceLabel value="POTÊNCIA E DURAÇÃO NO MÁXIMO" fill="hsl(var(--primary))" position="top" fontWeight="bold" />} />
+                                <ReferenceLine x="Início" stroke="hsl(var(--border))" label={{ value: "Começo do programa", position: "insideBottom" }} />
+                                <ReferenceLine x="1 Mês" stroke="hsl(var(--border))" label={{ value: "POTÊNCIA E DURAÇÃO NO MÁXIMO", fill: "hsl(var(--primary))", position: "top", fontWeight: "bold" }} />
                                 <Line type="monotone" dataKey="Com HipnoDURA+" stroke="hsl(var(--chart-1))" strokeWidth={3} dot={false} name="Com HipnoDURA+" />
                                 <Line type="monotone" dataKey="Sem HipnoDURA+" stroke="hsl(var(--chart-2))" strokeWidth={3} dot={false} name="Sem HipnoDURA+" />
                             </LineChart>
@@ -499,3 +499,5 @@ const OfferStep = ({ formData, clientDate }: { formData: ResultsViewProps['formD
         </div>
     );
 };
+
+    
