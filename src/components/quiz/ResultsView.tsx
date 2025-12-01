@@ -76,9 +76,9 @@ export function ResultsView({ formData, analysis, prediction }: ResultsViewProps
   };
 
   const variants = {
-    enter: (direction: number) => ({ x: direction > 0 ? '100%' : '-100%', opacity: 0 }),
-    center: { x: 0, opacity: 1 },
-    exit: (direction: number) => ({ x: direction < 0 ? '100%' : '-100%', opacity: 0 }),
+    enter: (direction: number) => ({ opacity: 0 }),
+    center: { opacity: 1 },
+    exit: (direction: number) => ({ opacity: 0 }),
   };
 
   const renderStep = () => {
@@ -95,7 +95,7 @@ export function ResultsView({ formData, analysis, prediction }: ResultsViewProps
 
   return (
     <div className="relative overflow-hidden">
-      <AnimatePresence initial={false} custom={direction}>
+      <AnimatePresence initial={false} custom={direction} mode="wait">
         <motion.div
           key={step}
           custom={direction}
@@ -103,15 +103,14 @@ export function ResultsView({ formData, analysis, prediction }: ResultsViewProps
           initial="enter"
           animate="center"
           exit="exit"
-          transition={{ x: { type: 'spring', stiffness: 300, damping: 30 }, opacity: { duration: 0.2 } }}
+          transition={{
+            opacity: { duration: 0.3, ease: 'easeInOut' },
+          }}
           className="w-full"
         >
           {renderStep()}
         </motion.div>
       </AnimatePresence>
-      {step > 0 && step < 5 && (
-         <Button onClick={handleBack} variant="link" className="absolute top-0 left-0">Voltar</Button>
-      )}
     </div>
   );
 }
@@ -196,7 +195,9 @@ const PerformanceChartStep = ({ onNext }: { onNext: () => void }) => {
                                 <YAxis hide={true} domain={[0, 100]} />
                                 <ChartTooltip contentStyle={{backgroundColor: 'hsl(var(--card))'}} />
                                 <ReferenceLine x="Início" stroke="hsl(var(--border))" label={{ value: "Começo do programa", position: "insideBottom" }} />
-                                <ReferenceLine x="1 Mês" stroke="hsl(var(--border))" label={{ value: "POTÊNCIA E DURAÇÃO NO MÁXIMO", fill: "hsl(var(--primary))", position: "top", fontWeight: "bold" }} />
+                                <ReferenceLine x="1 Mês" stroke="hsl(var(--border))">
+                                  <YAxis label={{ value: "POTÊNCIA E DURAÇÃO NO MÁXIMO", fill: "hsl(var(--primary))", position: "top", fontWeight: "bold" }} />
+                                </ReferenceLine>
                                 <Line type="monotone" dataKey="Com HipnoDURA+" stroke="hsl(var(--chart-1))" strokeWidth={3} dot={false} name="Com HipnoDURA+" />
                                 <Line type="monotone" dataKey="Sem HipnoDURA+" stroke="hsl(var(--chart-2))" strokeWidth={3} dot={false} name="Sem o programa" />
                             </LineChart>
@@ -499,3 +500,5 @@ const OfferStep = ({ formData, clientDate }: { formData: ResultsViewProps['formD
         </div>
     );
 };
+
+    
