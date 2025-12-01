@@ -198,7 +198,7 @@ const PerformanceChartStep = ({ onNext }: { onNext: () => void }) => {
                                 <ReferenceLine x="Início" stroke="hsl(var(--border))" label={{ value: "Começo do programa", position: "insideBottom" }} />
                                 <ReferenceLine x="1 Mês" stroke="hsl(var(--border))" label={{ value: "POTÊNCIA E DURAÇÃO NO MÁXIMO", fill: "hsl(var(--primary))", position: "top", fontWeight: "bold" }} />
                                 <Line type="monotone" dataKey="Com HipnoDURA+" stroke="hsl(var(--chart-1))" strokeWidth={3} dot={false} name="Com HipnoDURA+" />
-                                <Line type="monotone" dataKey="Sem HipnoDURA+" stroke="hsl(var(--chart-2))" strokeWidth={3} dot={false} name="Sem HipnoDURA+" />
+                                <Line type="monotone" dataKey="Sem HipnoDURA+" stroke="hsl(var(--chart-2))" strokeWidth={3} dot={false} name="Sem o programa" />
                             </LineChart>
                         </ResponsiveContainer>
                     </div>
@@ -286,7 +286,7 @@ const SuccessRateStep = ({ onNext }: { onNext: () => void }) => {
             <p className="text-muted-foreground mb-6">O Hypnozio foi desenvolvido com a ajuda dos melhores especialistas em hipnoterapia, cada um trazendo sua experiência única para garantir a eficácia de cada sessão. Pesquisas indicam que a hipnose demonstra uma incrível taxa de sucesso de 93%, superando tratamentos comportamentais e psicoterapêuticos. Descubra o poder transformador da hipnoterapia sem restrições ou riscos. Inúmeras pessoas aumentaram sua confiança no quarto com a hipnoterapia - nós o convidamos a experimentar o mesmo!</p>
             {image && (
                 <div className="relative w-full h-64 rounded-lg overflow-hidden my-6">
-                    <Image src={image.imageUrl} alt={image.description} layout="fill" objectFit="cover" data-ai-hint={image.imageHint} />
+                    <Image src={image.imageUrl} alt={image.description} layout="fill" objectFit="contain" data-ai-hint={image.imageHint} />
                 </div>
             )}
             <p className="font-semibold">Desenvolvido com a ajuda dos melhores especialistas em hipnoterapia</p>
@@ -313,7 +313,7 @@ const OfferStep = ({ formData, clientDate }: { formData: ResultsViewProps['formD
                         <CardTitle className="text-center">Antes do HipnoDURA+</CardTitle>
                     </CardHeader>
                     <CardContent className="text-center">
-                        {beforeImage && <div className="relative w-full h-48 mb-4"><Image src={beforeImage.imageUrl} alt={beforeImage.description} layout="fill" objectFit="cover" className="rounded-md" data-ai-hint={beforeImage.imageHint} /></div>}
+                        {beforeImage && <div className="relative w-full h-48 mb-4"><Image src={beforeImage.imageUrl} alt={beforeImage.description} layout="fill" objectFit="contain" className="rounded-md" data-ai-hint={beforeImage.imageHint} /></div>}
                         <ul className="space-y-2 text-left list-disc list-inside text-muted-foreground">
                             <li>Ansiedade e pressão na hora H</li>
                             <li>Baixo controle do tempo</li>
@@ -327,7 +327,7 @@ const OfferStep = ({ formData, clientDate }: { formData: ResultsViewProps['formD
                         <CardTitle className="text-center text-primary">Depois do HipnoDURA+</CardTitle>
                     </CardHeader>
                     <CardContent className="text-center">
-                        {afterImage && <div className="relative w-full h-48 mb-4"><Image src={afterImage.imageUrl} alt={afterImage.description} layout="fill" objectFit="cover" className="rounded-md" data-ai-hint={afterImage.imageHint} /></div>}
+                        {afterImage && <div className="relative w-full h-48 mb-4"><Image src={afterImage.imageUrl} alt={afterImage.description} layout="fill" objectFit="contain" className="rounded-md" data-ai-hint={afterImage.imageHint} /></div>}
                         <ul className="space-y-2 text-left list-disc list-inside">
                             <li>Controle total do ritmo</li>
                             <li>Maior resistência e duração</li>

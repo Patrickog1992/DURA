@@ -89,7 +89,7 @@ export function QuizView({ onComplete }: QuizViewProps) {
                   src={currentStep.image.imageUrl}
                   alt={currentStep.image.description}
                   layout="fill"
-                  objectFit="cover"
+                  objectFit="contain"
                   data-ai-hint={currentStep.image.imageHint}
                   className="transform hover:scale-105 transition-transform duration-300"
                 />
