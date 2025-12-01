@@ -181,10 +181,10 @@ const PerformanceChartStep = ({ onNext }: { onNext: () => void }) => {
                 <CardHeader>
                     <CardTitle>Espere um melhor bem-estar sexual</CardTitle>
                 </CardHeader>
-                <CardContent className="pr-4">
+                <CardContent className="pr-0 md:pr-4">
                     <div className="w-full h-80">
                         <ResponsiveContainer width="100%" height="100%">
-                            <LineChart data={chartData} margin={{ top: 20, right: 20, left: -20, bottom: 20 }}>
+                            <LineChart data={chartData} margin={{ top: 20, right: 20, left: 0, bottom: 20 }}>
                                 <CartesianGrid strokeDasharray="3 3" vertical={false} />
                                 <XAxis dataKey="name" />
                                 <YAxis hide={true} domain={[0, 100]} />
@@ -499,4 +499,3 @@ const OfferStep = ({ formData, clientDate }: { formData: ResultsViewProps['formD
         </div>
     );
 };
-    
