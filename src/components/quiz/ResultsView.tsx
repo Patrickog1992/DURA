@@ -139,7 +139,7 @@ const ApprovalStep = ({ analysis, onNext }: { analysis: ResultsViewProps['analys
                     <div className="flex flex-col md:flex-row items-center gap-4">
                         <AlertCircle className="w-16 h-16 text-destructive" />
                         <div>
-                            <h3 className="text-xl font-bold text-destructive">Confiança reduzida {confidenceValue}/100</h3>
+                            <h3 className="text-xl font-bold text-destructive">Confiança reduzida 30/100</h3>
                             <p className="text-red-800">Suas respostas mostram sinais de baixa autoestima e falta de controle. A baixa autoestima e a falta de controle está afetando sua intimidade.</p>
                         </div>
                     </div>
@@ -149,7 +149,7 @@ const ApprovalStep = ({ analysis, onNext }: { analysis: ResultsViewProps['analys
             <div className="grid md:grid-cols-3 gap-6 mb-8 text-center">
                 <StatCard icon={<Clock className="w-8 h-8 text-primary"/>} title="Sua análise de desempenho" value={'BAIXO'} barColor="bg-destructive" barWidth={'20%'} />
                 <StatCard icon={<Frown className="w-8 h-8 text-primary"/>} title="Níveis de estresse" value={'ALTO'} barColor="bg-destructive" barWidth={'90%'} />
-                <StatCard icon={<Smile className="w-8 h-8 text-primary"/>} title="Confiança" value={'BAIXA'} barColor="bg-destructive" barWidth={`${confidenceValue}%`} />
+                <StatCard icon={<Smile className="w-8 h-8 text-primary"/>} title="Confiança" value={'BAIXA'} barColor="bg-destructive" barWidth={`20%`} />
             </div>
 
             <p className="font-semibold mb-6">O programa HipnoDURA+ vai mudar positivamente todas essas áreas. Fazendo você virar um macho ALFA.</p>
@@ -162,43 +162,20 @@ const ApprovalStep = ({ analysis, onNext }: { analysis: ResultsViewProps['analys
 };
 
 const PerformanceChartStep = ({ onNext }: { onNext: () => void }) => {
-    const chartData = [
-        { name: 'Início', 'Com HipnoDURA+': 10, 'Sem HipnoDURA+': 10 },
-        { name: '1 Semana', 'Com HipnoDURA+': 30, 'Sem o programa': 11 },
-        { name: '2 Semanas', 'Com HipnoDURA+': 60, 'Sem o programa': 12 },
-        { name: '3 Semanas', 'Com HipnoDURA+': 80, 'Sem o programa': 12 },
-        { name: '1 Mês', 'Com HipnoDURA+': 95, 'Sem o programa': 13 },
-    ];
-
     return (
         <div className="text-center">
             <h2 className="text-xl md:text-2xl font-bold mb-2">Muitas das soluções disponíveis não tratam a causa raiz dos problemas de desempenho.</h2>
             <p className="text-muted-foreground mb-6">O desalinhamento entre a mente consciente e subconsciente, que prejudica a confiança, o controle e o bem-estar sexual no geral. A hipnoterapia é diferente.</p>
-            <Card>
-                <CardHeader>
-                    <CardTitle>Espere um melhor bem-estar sexual</CardTitle>
-                </CardHeader>
-                <CardContent>
-                    <div className="w-full h-80">
-                        <ResponsiveContainer width="100%" height="100%">
-                            <LineChart data={chartData} margin={{ top: 20, right: 30, left: 0, bottom: 20 }}>
-                                <CartesianGrid strokeDasharray="3 3" vertical={false} />
-                                <XAxis dataKey="name" />
-                                <YAxis hide={true} domain={[0, 100]} />
-                                <ChartTooltip contentStyle={{backgroundColor: 'hsl(var(--card))'}} />
-                                <ReferenceLine x="Início" stroke="hsl(var(--border))" label={{ value: "Começo do programa", position: "insideBottom" }} />
-                                <ReferenceLine y={95} label={{ value: "POTÊNCIA E DURAÇÃO NO MÁXIMO", fill: "hsl(var(--primary))", position: "top", fontWeight: "bold", dy: -10 }} stroke="hsl(var(--primary))" strokeDasharray="3 3" />
-                                <Line type="monotone" dataKey="Com HipnoDURA+" stroke="hsl(var(--chart-1))" strokeWidth={3} dot={false} name="Com HipnoDURA+" />
-                                <Line type="monotone" dataKey="Sem o programa" stroke="hsl(var(--chart-2))" strokeWidth={3} dot={false} name="Sem o programa" />
-                            </LineChart>
-                        </ResponsiveContainer>
-                    </div>
-                    <div className="flex justify-center gap-6 mt-4 text-sm">
-                        <div className="flex items-center gap-2"><div className="w-4 h-4 rounded-full bg-[hsl(var(--chart-1))]"></div><span>Com HipnoDURA+</span></div>
-                        <div className="flex items-center gap-2"><div className="w-4 h-4 rounded-full bg-[hsl(var(--chart-2))]"></div><span>Sem o programa</span></div>
-                    </div>
-                </CardContent>
-            </Card>
+            
+            <div className="relative w-full aspect-video my-6">
+                <Image 
+                    src="https://i.imgur.com/5zK0ivU.jpeg" 
+                    alt="Gráfico de desempenho mostrando melhoria com HipnoDURA+"
+                    layout="fill"
+                    objectFit="contain"
+                />
+            </div>
+
             <p className="mt-6 text-sm text-muted-foreground">De acordo com estudos clínicos, descobriu-se que a hipnoterapia trata e resolve essa falta de comunicação.</p>
             <Button onClick={onNext} size="lg" className="mt-8 font-bold">CONTINUAR</Button>
         </div>
