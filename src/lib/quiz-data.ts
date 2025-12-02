@@ -61,6 +61,14 @@ export const quizSteps: QuizStep[] = [
     buttonText: 'Continuar',
   },
   {
+    id: 'info-jeferson',
+    type: 'info',
+    title: 'Veja o depoimento do Jeferson após 1 mês usando o programa HipnoDURA +',
+    description: '"Mano, vou ser sincero... eu tava quase desistindo. Minha confiança tava no lixo, e na cama era só frustração. Já tinha gastado uma grana com uns remédios que não adiantavam nada. Quando vi esse negócio de hipnose, achei que era papo furado, mas tava desesperado. Em uma semana eu já senti a diferença. Agora? Sou outro homem. O bagulho funciona mesmo, pode confiar."',
+    buttonText: 'CONTINUAR',
+    image: getImage('testimonial-jeferson'),
+  },
+  {
     id: 'info-2',
     type: 'info',
     title: 'A hipnoterapia oferece técnicas eficazes para você gerenciar e superar desafios relacionados ao desempenho, derrubar barreiras mentais, aumentar a confiança e melhorar o controle, resultando em melhores experiências sexuais.',

@@ -65,6 +65,12 @@
       "description": "User testimonial screenshot 4",
       "imageUrl": "https://i.imgur.com/go7d1Ms.jpeg",
       "imageHint": "social media testimonial"
+    },
+    {
+      "id": "testimonial-jeferson",
+      "description": "Depoimento do Jeferson",
+      "imageUrl": "https://i.imgur.com/l5grIUl.jpeg",
+      "imageHint": "man testimonial"
     }
   ]
 }
