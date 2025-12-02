@@ -71,11 +71,12 @@ export function QuizView({ onComplete }: QuizViewProps) {
         >
           <div className="flex flex-col items-center text-center py-8 px-4 min-h-[400px]">
             
-            {currentStep.id === 'intro' || currentStep.id === 'info-4' ? (
+            {currentStep.id === 'intro' || currentStep.id === 'info-4' || currentStep.id === 'info-jeferson' ? (
               <>
                 <h2 className="text-xl md:text-2xl font-bold mb-4 font-headline">{currentStep.title}</h2>
+                {currentStep.description && <p className="text-muted-foreground mb-6">{currentStep.description}</p>}
                 {currentStep.image && (
-                  <div className="relative w-full h-56 md:h-64 my-4 rounded-lg overflow-hidden">
+                  <div className="relative w-full h-64 md:h-80 my-4 rounded-lg overflow-hidden">
                     <Image
                       src={currentStep.image.imageUrl}
                       alt={currentStep.image.description}
@@ -85,14 +86,13 @@ export function QuizView({ onComplete }: QuizViewProps) {
                     />
                   </div>
                 )}
-                {currentStep.description && <p className="text-muted-foreground mb-6">{currentStep.description}</p>}
               </>
             ) : (
               <>
                 <h2 className="text-xl md:text-2xl font-bold mb-4 font-headline">{currentStep.title}</h2>
                 {currentStep.description && <p className="text-muted-foreground mb-6">{currentStep.description}</p>}
                 {currentStep.image && (
-                  <div className="relative w-full h-56 md:h-64 my-4 rounded-lg overflow-hidden">
+                  <div className="relative w-full h-64 md:h-80 my-4 rounded-lg overflow-hidden">
                     <Image
                       src={currentStep.image.imageUrl}
                       alt={currentStep.image.description}
